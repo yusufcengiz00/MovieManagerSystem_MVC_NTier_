@@ -31,6 +31,6 @@ namespace MovieManagerSystem.Model
         public int MovieID { get; set; }
 
         [ForeignKey("MovieID")]
-        public virtual Movie Movie { get; set; } // Tip adı ve değişken adı tekil (Movie) yapıldı
+        public virtual Movie Movie { get; set; }
     }
 }

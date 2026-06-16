@@ -48,7 +48,6 @@
                                     {
                                         foreach (var cat in ViewBag.Categories)
                                         {
-                                            // 🔥 Eşleşme kontrolü de büyük ID'lere göre ayarlandı
                                             if (Model != null && cat.CategoryID == Model.CategoryID)
                                             {
                                                 <option value="@cat.CategoryID" selected="selected">@cat.CategoryName</option>

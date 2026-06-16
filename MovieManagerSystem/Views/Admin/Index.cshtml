@@ -1,3 +1,85 @@
 ﻿@{
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
+
+<div class="container-fluid mt-4">
+    <div class="card bg-gradient-dark text-white shadow mb-4" style="border-radius: 12px; border: none;">
+        <div class="card-body p-5">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="fw-bold mb-2">Hoş Geldiniz, Yönetici!</h1>
+                    <p class="lead text-white-50 mb-0">Film Yönetim Sistemi CRM paneli üzerinden içeriklerinizi, kategorilerinizi ve kullanıcı yorumlarını kolayca kontrol edebilirsiniz.</p>
+                </div>
+                <div class="col-md-4 text-center d-none d-md-block">
+                    <i class="fas fa-user-shield fa-4x text-white-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-dark shadow h-100 py-2" style="border-radius: 10px;">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-dark text-uppercase mb-1">Film Modülü</div>
+                            <a asp-controller="Movie" asp-action="Index" class="btn btn-sm btn-outline-dark rounded-pill px-3 mt-2 fw-bold">Filmleri Yönet</a>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-film fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-secondary shadow h-100 py-2" style="border-radius: 10px;">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-secondary text-uppercase mb-1">Kategori Modülü</div>
+                            <a asp-controller="Category" asp-action="Index" class="btn btn-sm btn-outline-secondary rounded-pill px-3 mt-2 fw-bold">Kategorileri Yönet</a>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-tags fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-dark shadow h-100 py-2" style="border-radius: 10px;">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-dark text-uppercase mb-1">Yorum Modülü</div>
+                            <a asp-controller="Review" asp-action="Index" class="btn btn-sm btn-outline-dark rounded-pill px-3 mt-2 fw-bold">Yorumları Yönet</a>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-comments fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2" style="border-radius: 10px;">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Raporlama Modülü</div>
+                            <a asp-controller="Report" asp-action="Index" class="btn btn-sm btn-success rounded-pill px-3 mt-2 fw-bold shadow-sm">Raporları İncele</a>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-chart-pie fa-2x text-success-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

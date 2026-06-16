@@ -18,11 +18,15 @@
 
 <body id="page-top">
 
+    @{
+        var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    }
+
     <div id="wrapper">
 
         <ul class="navbar-nav bg-gradient-dark sidebar sidebar-dark accordion" id="accordionSidebar">
 
-            <a class="sidebar-brand d-flex align-items-center justify-content-center" asp-controller="Home" asp-action="Index">
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" asp-controller="Admin" asp-action="Index">
                 <div class="sidebar-brand-icon">
                     <i class="fas fa-film"></i>
                 </div>
@@ -31,10 +35,10 @@
 
             <hr class="sidebar-divider my-0">
 
-            <li class="nav-item active">
-                <a class="nav-link" asp-controller="Home" asp-action="Index">
+            <li class="nav-item @(currentController == "Admin" ? "active" : "")">
+                <a class="nav-link" asp-controller="Admin" asp-action="Index">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
-                    <span>Panel</span>
+                    <span>Ana Sayfa</span>
                 </a>
             </li>
 
@@ -42,28 +46,28 @@
 
             <div class="sidebar-heading">Yönetim Modülleri</div>
 
-            <li class="nav-item">
+            <li class="nav-item @(currentController == "Movie" ? "active" : "")">
                 <a class="nav-link" asp-controller="Movie" asp-action="Index">
                     <i class="fas fa-fw fa-film"></i>
                     <span>Filmler</span>
                 </a>
             </li>
 
-            <li class="nav-item">
+            <li class="nav-item @(currentController == "Category" ? "active" : "")">
                 <a class="nav-link" asp-controller="Category" asp-action="Index">
                     <i class="fas fa-fw fa-tags"></i>
                     <span>Kategoriler</span>
                 </a>
             </li>
 
-            <li class="nav-item">
+            <li class="nav-item @(currentController == "Review" ? "active" : "")">
                 <a class="nav-link" asp-controller="Review" asp-action="Index">
                     <i class="fas fa-fw fa-comments"></i>
                     <span>Yorumlar</span>
                 </a>
             </li>
 
-            <li class="nav-item">
+            <li class="nav-item @(currentController == "Report" ? "active" : "")">
                 <a class="nav-link" asp-controller="Report" asp-action="Index">
                     <i class="fas fa-fw fa-chart-pie"></i>
                     <span>Gelişmiş Raporlar</span>

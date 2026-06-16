@@ -46,7 +46,6 @@
                                     {
                                         foreach (var movie in ViewBag.Movies)
                                         {
-                                            // 💡 Yorumun şu anki mevcut filmi döngüdeki id ile eşleşiyorsa seçili getiriyoruz
                                             if (Model != null && movie.MovieID == Model.MovieID)
                                             {
                                                 <option value="@movie.MovieID" selected="selected">@movie.MovieName</option>
