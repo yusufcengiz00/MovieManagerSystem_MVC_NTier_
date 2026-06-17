@@ -1,0 +1,96 @@
+﻿@model MovieManagerSystem.Model.Review
+
+@{
+    ViewData["Title"] = "Yorumu Düzenle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="text-center mb-4">
+        <h2 class="text-dark fw-bold m-0"><i class="fas fa-edit text-warning me-2"></i> Yorumu Düzenle</h2>
+        <p class="text-muted small mt-2">Mevcut kullanıcı yorumunu güncelleyin</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow border-0" style="border-radius: 12px;">
+                <div class="card-header bg-warning py-3 text-center" style="border-top-left-radius: 12px; border-top-right-radius: 12px;">
+                    <h6 class="m-0 font-weight-bold text-dark">Yorum Düzenleme Formu</h6>
+                </div>
+                <div class="card-body px-4 py-4">
+
+                    <form asp-action="Edit" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3 text-center"></div>
+
+                        <input type="hidden" asp-for="ReviewID" />
+
+                        <div class="form-group mb-3">
+                            <label asp-for="UserName" class="form-label fw-semibold text-secondary d-block text-center mb-1">Kullanıcı Adı</label>
+                            <div class="input-group mx-auto" style="max-width: 400px;">
+                                <span class="input-group-text bg-light text-muted"><i class="fas fa-user"></i></span>
+                                <input asp-for="UserName" class="form-control text-center" required autocomplete="off" />
+                            </div>
+                            <span asp-validation-for="UserName" class="text-danger small mt-1 d-block text-center"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="MovieID" class="form-label fw-semibold text-secondary d-block text-center mb-1">Yorum Yapılan Film</label>
+                            <div class="input-group mx-auto" style="max-width: 400px;">
+                                <span class="input-group-text bg-light text-muted"><i class="fas fa-film"></i></span>
+
+                                <select asp-for="MovieID" class="form-control text-center" required>
+                                    <option value="">-- Hangi Filme Yorum Yapıyorsunuz? --</option>
+
+                                    @if (ViewBag.Movies != null)
+                                    {
+                                        foreach (var movie in ViewBag.Movies)
+                                        {
+                                            // 💡 Yorumun şu anki mevcut filmi döngüdeki id ile eşleşiyorsa seçili getiriyoruz
+                                            if (Model != null && movie.MovieID == Model.MovieID)
+                                            {
+                                                <option value="@movie.MovieID" selected="selected">@movie.MovieName</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="@movie.MovieID">@movie.MovieName</option>
+                                            }
+                                        }
+                                    }
+                                </select>
+                            </div>
+                            <span asp-validation-for="MovieID" class="text-danger small mt-1 d-block text-center"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Rating" class="form-label fw-semibold text-secondary d-block text-center mb-1">Değerlendirme Puanı (1-5)</label>
+                            <div class="input-group mx-auto" style="max-width: 400px;">
+                                <span class="input-group-text bg-light text-muted"><i class="fas fa-star text-warning"></i></span>
+                                <input asp-for="Rating" type="number" min="1" max="5" class="form-control text-center" required />
+                            </div>
+                            <span asp-validation-for="Rating" class="text-danger small mt-1 d-block text-center"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="Comment" class="form-label fw-semibold text-secondary d-block text-center mb-1">Yorum İçeriği</label>
+                            <div class="mx-auto" style="max-width: 400px;">
+                                <textarea asp-for="Comment" class="form-control" rows="4" required></textarea>
+                            </div>
+                            <span asp-validation-for="Comment" class="text-danger small mt-1 d-block text-center"></span>
+                        </div>
+
+                        <hr class="my-4" />
+
+                        <div class="d-flex justify-content-center gap-2">
+                            <a asp-action="Index" class="btn btn-light border rounded-pill px-4 me-2">İptal</a>
+                            <button type="submit" class="btn btn-warning rounded-pill px-4 shadow-sm text-dark fw-bold">
+                                <i class="fas fa-save me-1"></i> Değişiklikleri Kaydet
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

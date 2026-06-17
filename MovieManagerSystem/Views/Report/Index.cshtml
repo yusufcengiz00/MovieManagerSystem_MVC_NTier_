@@ -1,0 +1,227 @@
+﻿@model MovieManagerSystem.Models.ReportViewModel
+
+@{
+    ViewData["Title"] = "Gelişmiş Raporlar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+    <div class="text-center mb-4">
+        <h2 class="text-dark fw-bold m-0"><i class="fas fa-chart-bar text-dark me-2"></i> CRM Gelişmiş Raporlama Paneli</h2>
+        <p class="text-muted small mt-2">Görüntülemek istediğiniz analizi seçmek için aşağıdaki butonlara tıklayın.</p>
+    </div>
+
+    <div class="row g-2 justify-content-center mb-4">
+        <div class="col-md-2">
+            <button class="btn btn-dark btn-block py-3 shadow-sm text-uppercase small fw-bold report-btn" onclick="showReport('serbest')">
+                <i class="fas fa-cubes d-block mb-1 fa-lg"></i> Genel Özet (Serbest)
+            </button>
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-secondary btn-block py-3 shadow-sm text-uppercase small fw-bold report-btn" onclick="showReport('detayli')">
+                <i class="fas fa-list-alt d-block mb-1 fa-lg"></i> 3'lü Join Analizi
+            </button>
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-secondary btn-block py-3 shadow-sm text-uppercase small fw-bold report-btn" onclick="showReport('populer')">
+                <i class="fas fa-fire d-block mb-1 fa-lg"></i> Popüler Yapımlar
+            </button>
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-secondary btn-block py-3 shadow-sm text-uppercase small fw-bold report-btn" onclick="showReport('format')">
+                <i class="fas fa-bolt d-block mb-1 fa-lg"></i> Format / Teknoloji
+            </button>
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-secondary btn-block py-3 shadow-sm text-uppercase small fw-bold report-btn" onclick="showReport('groupby')">
+                <i class="fas fa-calculator d-block mb-1 fa-lg"></i> Kategori Puanları
+            </button>
+        </div>
+    </div>
+
+    <hr class="sidebar-divider my-4">
+
+    <div class="card shadow border-0" style="border-radius: 12px;">
+        <div class="card-body p-4">
+
+            <div id="report-serbest" class="report-content">
+                <h5 class="text-dark fw-bold mb-4 text-center"><i class="fas fa-database me-2 text-dark"></i> Sistem Geneli Özet Metrikler</h5>
+                <div class="row text-center justify-content-center">
+                    <div class="col-md-3 mb-3">
+                        <div class="border p-3 bg-light" style="border-radius: 8px;">
+                            <h6 class="text-muted small text-uppercase">Toplam Film Sayısı</h6>
+                            <h2 class="fw-bold text-dark m-0">@Model.TotalMovies</h2>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="border p-3 bg-light" style="border-radius: 8px;">
+                            <h6 class="text-muted small text-uppercase">Toplam Kategori Sayısı</h6>
+                            <h2 class="fw-bold text-dark m-0">@Model.TotalCategories</h2>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="border p-3 bg-light" style="border-radius: 8px;">
+                            <h6 class="text-muted small text-uppercase">Toplam Yorum Sayısı</h6>
+                            <h2 class="fw-bold text-dark m-0">@Model.TotalReviewsCount</h2>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="border p-3 bg-light" style="border-radius: 8px;">
+                            <h6 class="text-muted small text-uppercase">Genel Puan Ortalaması</h6>
+                            <h2 class="fw-bold text-warning m-0"><i class="fas fa-star me-1"></i>@Model.GeneralAverageRating / 5</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="report-detayli" class="report-content" style="display:none;">
+                <h5 class="text-dark fw-bold mb-3"><i class="fas fa-link me-2 text-secondary"></i> Tüm İlişkisel Veri Matrisi (Reviews + Movies + Categories)</h5>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover text-center mb-0">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Kullanıcı</th>
+                                <th>Film Adı</th>
+                                <th>Kategorisi</th>
+                                <th>Yorum Metni</th>
+                                <th>Puanı</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.DetailedReviews)
+                            {
+                                <tr>
+                                    <td class="fw-bold">@item.UserName</td>
+                                    <td class="text-dark fw-semibold">@item.MovieName</td>
+                                    <td><span class="badge badge-dark">@item.CategoryName</span></td>
+                                    <td class="text-left text-muted small">@item.Comment</td>
+                                    <td><span class="badge badge-warning text-dark"><i class="fas fa-star mr-1"></i>@item.Rating</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="report-populer" class="report-content" style="display:none;">
+                <h5 class="text-dark fw-bold mb-3"><i class="fas fa-fire me-2 text-danger"></i> IMDB Puanı 8.0 ve Üzeri Olan Filmlerin Değerlendirmeleri</h5>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover text-center mb-0">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Film Adı</th>
+                                <th>IMDB Puanı</th>
+                                <th>Yorum Yapan</th>
+                                <th>Kullanıcı Görüşü</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.TopMovieReviews)
+                            {
+                                <tr>
+                                    <td class="fw-bold text-dark">@item.MovieName</td>
+                                    <td><span class="badge badge-danger px-3 py-1"><i class="fas fa-trophy mr-1"></i>@item.MoviePoint</span></td>
+                                    <td class="text-secondary">@item.UserName</td>
+                                    <td class="text-left text-muted italic">"@item.Comment"</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="report-format" class="report-content" style="display:none;">
+                <h5 class="text-dark fw-bold mb-3"><i class="fas fa-bolt me-2 text-info"></i> 3D ve IMAX Teknolojisine Sahip Yapımların Raporu</h5>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover text-center mb-0">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Film Adı</th>
+                                <th>Teknoloji / Format</th>
+                                <th>Kullanıcı</th>
+                                <th>Yorum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.TypeReviews)
+                            {
+                                <tr>
+                                    <td class="fw-bold">@item.MovieName</td>
+                                    <td><span class="badge badge-info text-dark fw-bold">@item.MovieType</span></td>
+                                    <td>@item.UserName</td>
+                                    <td class="text-left text-muted small">@item.Comment</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="report-groupby" class="report-content" style="display:none;">
+                <h5 class="text-dark fw-bold mb-3"><i class="fas fa-calculator me-2 text-success"></i> Kategorilere Göre Kullanıcı Puan Ortalamaları ve İnceleme Sayıları</h5>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover text-center mb-0">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Kategori Adı</th>
+                                <th>Kategori İçi Toplam Yorum Sayısı</th>
+                                <th>Kullanıcı Puan Ortalaması (Maks 5)</th>
+                                <th>İlerleme Çubuğu</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.CategoryAverageRatings)
+                            {
+                                <tr>
+                                    <td class="fw-bold text-dark text-left pl-4">@item.CategoryName</td>
+                                    <td><span class="badge badge-light text-dark border px-3">@item.TotalReviews Adet İnceleme</span></td>
+                                    <td>
+                                        <span class="badge badge-success px-3 py-1">
+                                            <i class="fas fa-star mr-1"></i> @item.AverageRating / 5
+                                        </span>
+                                    </td>
+                                    <td style="width: 25%;">
+                                        <div class="progress" style="height: 12px; border-radius: 20px;">
+                                            @{
+                                                var percentage = (item.AverageRating / 5) * 100;
+                                            }
+                                            <div class="progress-bar bg-success" role="progressbar" style="width: @percentage%"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function showReport(reportId) {
+            // 1. Tüm rapor içeriklerini gizle
+            var contents = document.getElementsByClassName('report-content');
+            for (var i = 0; i < contents.length; i++) {
+                contents[i].style.display = 'none';
+            }
+
+            // 2. Tıklanan ilgili raporu görünür yap
+            document.getElementById('report-' + reportId).style.display = 'block';
+
+            // 3. Tüm butonların aktiflik sınıflarını (renklerini) sıfırla (Koyu griden normal griye çek)
+            var buttons = document.getElementsByClassName('report-btn');
+            for (var j = 0; j < buttons.length; j++) {
+                buttons[j].classList.remove('btn-dark');
+                buttons[j].classList.add('btn-secondary');
+            }
+
+            // 4. Sadece tıklanan butonu koyu (aktif) renk yap
+            var clickedButton = event.currentTarget;
+            clickedButton.classList.remove('btn-secondary');
+            clickedButton.classList.add('btn-dark');
+        }
+    </script>
+}
