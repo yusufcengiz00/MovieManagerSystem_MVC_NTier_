@@ -16,6 +16,15 @@
                     <i class="fas fa-plus me-1"></i> Yeni Film Ekle
                 </a>
             </div>
+            <div class="text-center mb-4">
+                <a asp-controller="Movie" asp-action="ExportToPdf" class="btn btn-danger">
+                    <i class="fa fa-file-pdf"></i> PDF Olarak İndir
+                </a>
+                <!-- YENİ: Excel Butonumuz -->
+                <a asp-controller="Movie" asp-action="ExportToExcel" class="btn btn-success">
+                    <i class="fa fa-file-excel"></i> Excel Olarak İndir
+                </a>
+            </div>
 
             <div class="card shadow-sm border-0 mb-4" style="border-radius: 12px;">
                 <div class="card-body bg-light rounded d-flex justify-content-center" style="border-radius: 12px;">

@@ -198,6 +198,16 @@
         </div>
     </div>
 </div>
+<br /><br /> <br/>
+<div class="text-center mb-4">
+    <a asp-controller="Report" asp-action="ExportToPdf" class="btn btn-danger">
+        <i class="fa fa-file-pdf"></i> PDF Olarak İndir
+    </a>
+    <!-- YENİ: Excel Butonumuz -->
+    <a asp-controller="Report" asp-action="ExportToExcel" class="btn btn-success">
+        <i class="fa fa-file-excel"></i> Excel Olarak İndir
+    </a>
+</div>
 
 @section Scripts {
     <script>
