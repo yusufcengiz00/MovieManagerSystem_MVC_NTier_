@@ -1,0 +1,98 @@
+@model IEnumerable<MovieManagerSystem.Model.Movie>
+
+@{
+    ViewData["Title"] = "Sinema Dünyası";
+    Layout = "~/Views/Shared/_PortalLayout.cshtml";
+    var categories = ViewBag.Categories as IEnumerable<MovieManagerSystem.Model.Category>;
+    int? currentCategory = ViewBag.CurrentCategory as int?;
+}
+
+<div class="portal-hero text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">Sinema Dünyasını Keşfedin</h1>
+        <p class="lead text-white-50 mb-4">En sevilen filmleri, kullanıcı yorumlarını ve detaylı analizleri tek bir çatı altında inceleyin.</p>
+        
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <form asp-action="Index" method="get" class="input-group input-group-lg shadow">
+                    <input type="text" name="searchString" value="@ViewBag.CurrentSearch" class="form-control border-0 bg-white" placeholder="Film adı ile ara..." style="border-top-left-radius: 50px; border-bottom-left-radius: 50px; padding-left: 25px; font-size: 1rem;" />
+                    @if (currentCategory.HasValue)
+                    {
+                        <input type="hidden" name="categoryId" value="@currentCategory.Value" />
+                    }
+                    <button class="btn btn-primary px-4" type="submit" style="border-top-right-radius: 50px; border-bottom-right-radius: 50px; font-size: 1rem;">
+                        <i class="fas fa-search mr-1"></i> Ara
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <!-- Category Filter List -->
+    <div class="d-flex flex-wrap justify-content-center gap-2 mb-5">
+        <a href="@Url.Action("Index", new { searchString = ViewBag.CurrentSearch })" class="category-pill @(!currentCategory.HasValue ? "active" : "")">
+            Tüm Kategoriler
+        </a>
+        @if (categories != null)
+        {
+            foreach (var cat in categories)
+            {
+                <a href="@Url.Action("Index", new { searchString = ViewBag.CurrentSearch, categoryId = cat.CategoryID })" class="category-pill @(currentCategory == cat.CategoryID ? "active" : "")">
+                    @cat.CategoryName
+                </a>
+            }
+        }
+    </div>
+
+    <!-- Movie Card Grid -->
+    <div class="row g-4">
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="card h-100 movie-card shadow-sm">
+                        <div class="movie-poster-placeholder">
+                            <i class="fas fa-film"></i>
+                        </div>
+                        <div class="card-body d-flex flex-column p-4">
+                            <div class="mb-2">
+                                <span class="badge bg-secondary text-dark rounded-pill">
+                                    @(item.Category != null ? item.Category.CategoryName : "Kategori Yok")
+                                </span>
+                                @if (!string.IsNullOrEmpty(item.MovieType))
+                                {
+                                    <span class="badge bg-light text-primary border border-primary-subtle rounded-pill ml-1">
+                                        @item.MovieType
+                                    </span>
+                                }
+                            </div>
+                            <h5 class="card-title fw-bold text-dark mb-2 text-truncate" title="@item.MovieName">@item.MovieName</h5>
+                            <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top border-light">
+                                <span class="text-warning fw-bold small">
+                                    <i class="fas fa-star mr-1"></i> @item.MoviePoint / 10
+                                </span>
+                                <span class="text-muted small">
+                                    <i class="far fa-calendar-alt mr-1"></i> @item.ReleaseYear.ToString("yyyy")
+                                </span>
+                            </div>
+                            <a asp-action="Details" asp-route-id="@item.MovieID" class="btn btn-outline-primary btn-sm btn-block rounded-pill mt-3 py-2">
+                                Detayları İncele
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center py-5 text-muted">
+                <i class="fas fa-video-slash fa-4x mb-3 text-opacity-25 d-block"></i>
+                <h4 class="fw-bold">Hiç Film Bulunamadı</h4>
+                <p>Aradığınız kriterlere uygun herhangi bir kayıt sisteme eklenmemiş.</p>
+            </div>
+        }
+    </div>
+</div>

@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MovieManagerSystem.Data.Data;
 using MovieManagerSystem.Models;
@@ -20,6 +20,7 @@ namespace MovieManagerSystem.Controllers
             _context = dbContext;
         }
 
+        // Export PDF
         [HttpGet]
         public async Task<IActionResult> ExportToPdf()
         {
@@ -38,17 +39,16 @@ namespace MovieManagerSystem.Controllers
                                          }).ToListAsync();
 
             var categoryAverages = await (from r in _context.Reviews
-                                          join m in _context.Movies on r.MovieID equals m.MovieID
-                                          join c in _context.Categories on m.CategoryID equals c.CategoryID
-                                          group r by c.CategoryName into g
-                                          select new CategoryRatingDto
-                                          {
-                                              CategoryName = g.Key,
-                                              AverageRating = System.Math.Round(g.Average(x => x.Rating), 1),
-                                              TotalReviews = g.Count()
-                                          }).ToListAsync();
+                                           join m in _context.Movies on r.MovieID equals m.MovieID
+                                           join c in _context.Categories on m.CategoryID equals c.CategoryID
+                                           group r by c.CategoryName into g
+                                           select new CategoryRatingDto
+                                           {
+                                               CategoryName = g.Key,
+                                               AverageRating = System.Math.Round(g.Average(x => x.Rating), 1),
+                                               TotalReviews = g.Count()
+                                           }).ToListAsync();
 
-            // 2. QuestPDF ile Çoklu Rapor Tasarımı
             var pdfDocument = Document.Create(container =>
             {
                 container.Page(page =>
@@ -58,14 +58,12 @@ namespace MovieManagerSystem.Controllers
                     page.PageColor(Colors.White);
                     page.DefaultTextStyle(x => x.FontSize(10).FontFamily("Arial"));
 
-                    // Başlık
                     page.Header()
                         .Text("Sistem Genel Raporu")
                         .SemiBold().FontSize(22).FontColor(Colors.Blue.Medium);
 
                     page.Content().PaddingTop(0.5f, Unit.Centimetre).Column(column =>
                     {
-                        // --- BÖLÜM 1: KATEGORİ İSTATİSTİKLERİ ---
                         column.Item().Text("Kategori Ortalamaları").Bold().FontSize(14).FontColor(Colors.Grey.Darken3);
                         column.Item().PaddingTop(5).PaddingBottom(15).Table(table =>
                         {
@@ -91,17 +89,16 @@ namespace MovieManagerSystem.Controllers
                             }
                         });
 
-                        // --- BÖLÜM 2: DETAYLI YORUM LİSTESİ ---
                         column.Item().Text("Detaylı Yorum Listesi").Bold().FontSize(14).FontColor(Colors.Grey.Darken3);
                         column.Item().PaddingTop(5).Table(table =>
                         {
                             table.ColumnsDefinition(columns =>
                             {
-                                columns.RelativeColumn(1); // Kullanıcı
-                                columns.RelativeColumn(1.5f); // Film
-                                columns.RelativeColumn(1); // Kategori
-                                columns.ConstantColumn(40);  // Puan
-                                columns.RelativeColumn(2); // Yorum
+                                columns.RelativeColumn(1);
+                                columns.RelativeColumn(1.5f);
+                                columns.RelativeColumn(1);
+                                columns.ConstantColumn(40);
+                                columns.RelativeColumn(2);
                             });
 
                             table.Header(header =>
@@ -132,7 +129,7 @@ namespace MovieManagerSystem.Controllers
             return File(pdfBytes, "application/pdf", $"Sistem_Raporu_{DateTime.Now:yyyyMMdd}.pdf");
         }
 
-        // Excel İndirme Butonunun Tetikleyeceği Metot (Çoklu Sayfa/Sheet Yapısı)
+        // Export Excel
         [HttpGet]
         public async Task<IActionResult> ExportToExcel()
         {
@@ -140,7 +137,6 @@ namespace MovieManagerSystem.Controllers
 
             using (var package = new ExcelPackage())
             {
-                // --- ÇALIŞMA SAYFASI 1: DETAYLI YORUMLAR ---
                 var ws1 = package.Workbook.Worksheets.Add("Detaylı Yorumlar");
                 var detailedReviews = await (from r in _context.Reviews
                                              join m in _context.Movies on r.MovieID equals m.MovieID
@@ -180,8 +176,6 @@ namespace MovieManagerSystem.Controllers
                 }
                 if (ws1.Dimension != null) ws1.Cells[ws1.Dimension.Address].AutoFitColumns();
 
-
-                // --- ÇALIŞMA SAYFASI 2: POPÜLER FİLM YORUMLARI (IMDB >= 8) ---
                 var ws2 = package.Workbook.Worksheets.Add("Popüler Film Yorumları");
                 var topReviews = await (from r in _context.Reviews
                                         join m in _context.Movies on r.MovieID equals m.MovieID
@@ -203,7 +197,7 @@ namespace MovieManagerSystem.Controllers
                 {
                     range.Style.Font.Bold = true;
                     range.Style.Fill.PatternType = OfficeOpenXml.Style.ExcelFillStyle.Solid;
-                    range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.FromArgb(39, 174, 96)); // Yeşil Tasarım
+                    range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.FromArgb(39, 174, 96));
                     range.Style.Font.Color.SetColor(System.Drawing.Color.White);
                 }
 
@@ -218,8 +212,6 @@ namespace MovieManagerSystem.Controllers
                 }
                 if (ws2.Dimension != null) ws2.Cells[ws2.Dimension.Address].AutoFitColumns();
 
-
-                // --- ÇALIŞMA SAYFASI 3: KATEGORİ ORTALAMALARI ---
                 var ws3 = package.Workbook.Worksheets.Add("Kategori Ortalamaları");
                 var categoryAveragesExcel = await (from r in _context.Reviews
                                                    join m in _context.Movies on r.MovieID equals m.MovieID
@@ -240,7 +232,7 @@ namespace MovieManagerSystem.Controllers
                 {
                     range.Style.Font.Bold = true;
                     range.Style.Fill.PatternType = OfficeOpenXml.Style.ExcelFillStyle.Solid;
-                    range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.FromArgb(142, 68, 173)); // Mor Tasarım
+                    range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.FromArgb(142, 68, 173));
                     range.Style.Font.Color.SetColor(System.Drawing.Color.White);
                 }
 
@@ -254,8 +246,6 @@ namespace MovieManagerSystem.Controllers
                 }
                 if (ws3.Dimension != null) ws3.Cells[ws3.Dimension.Address].AutoFitColumns();
 
-
-                // 8. Dosyayı indir
                 var fileBytes = package.GetAsByteArray();
                 string fileName = $"Sistem_Detayli_Raporu_{DateTime.Now:yyyyMMdd}.xlsx";
 
@@ -263,11 +253,11 @@ namespace MovieManagerSystem.Controllers
             }
         }
 
+        // List reports
         public async Task<IActionResult> Index()
         {
             var model = new ReportViewModel();
 
-            // 1. SORGU (Join - 3 Tablo Birlikte): Tüm yorumlar, ait olduğu film ve o filmin kategorisi
             model.DetailedReviews = await (from r in _context.Reviews
                                            join m in _context.Movies on r.MovieID equals m.MovieID
                                            join c in _context.Categories on m.CategoryID equals c.CategoryID
@@ -280,7 +270,6 @@ namespace MovieManagerSystem.Controllers
                                                CategoryName = c.CategoryName
                                            }).ToListAsync();
 
-            // 2. SORGU (Join): IMDB Puanı 8.0 ve üzeri olan en popüler filmlere yapılmış yorumlar
             model.TopMovieReviews = await (from r in _context.Reviews
                                            join m in _context.Movies on r.MovieID equals m.MovieID
                                            where m.MoviePoint >= 8.0
@@ -292,7 +281,6 @@ namespace MovieManagerSystem.Controllers
                                                Comment = r.Comment
                                            }).ToListAsync();
 
-            // 3. SORGU (Join): "IMAX" veya "3D" formatındaki (MovieType) filmlere yazılan incelemeler
             model.TypeReviews = await (from r in _context.Reviews
                                        join m in _context.Movies on r.MovieID equals m.MovieID
                                        where m.MovieType.Contains("IMAX") || m.MovieType.Contains("3D")
@@ -304,19 +292,17 @@ namespace MovieManagerSystem.Controllers
                                            Comment = r.Comment
                                        }).ToListAsync();
 
-            // 4. SORGU (Join + Group By): Kategori adına göre gruplayıp kullanıcıların verdiği ortalama puanı hesaplama
             model.CategoryAverageRatings = await (from r in _context.Reviews
-                                                  join m in _context.Movies on r.MovieID equals m.MovieID
-                                                  join c in _context.Categories on m.CategoryID equals c.CategoryID
-                                                  group r by c.CategoryName into g
-                                                  select new CategoryRatingDto
-                                                  {
-                                                      CategoryName = g.Key,
-                                                      AverageRating = System.Math.Round(g.Average(x => x.Rating), 1),
-                                                      TotalReviews = g.Count()
-                                                  }).ToListAsync();
+                                                   join m in _context.Movies on r.MovieID equals m.MovieID
+                                                   join c in _context.Categories on m.CategoryID equals c.CategoryID
+                                                   group r by c.CategoryName into g
+                                                   select new CategoryRatingDto
+                                                   {
+                                                       CategoryName = g.Key,
+                                                       AverageRating = System.Math.Round(g.Average(x => x.Rating), 1),
+                                                       TotalReviews = g.Count()
+                                                   }).ToListAsync();
 
-            // 5. SORGU (Serbest İstatistikler): Sistem geneli özet metrikler
             model.TotalMovies = await _context.Movies.CountAsync();
             model.TotalCategories = await _context.Categories.CountAsync();
             model.TotalReviewsCount = await _context.Reviews.CountAsync();
