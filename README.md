@@ -41,3 +41,66 @@ Sistem hem ziyaretçiler için şık ve salt okunur bir **Kullanıcı Portalı**
    dotnet run
    ```
 5. Tarayıcınızda terminalde belirtilen adrese (genellikle `https://localhost:5001` veya `http://localhost:5000`) giderek Kullanıcı Portalı'nı kullanmaya başlayabilirsiniz.
+
+
+---
+
+## 📸 Uygulama Görselleri
+
+### Kullanıcı Portalı
+
+<p align="center">
+<img width="1567" height="527" alt="image" src="https://github.com/user-attachments/assets/23d27728-d53c-4c0f-a001-7337913f6560" />
+<img width="1563" height="882" alt="image" src="https://github.com/user-attachments/assets/7f508ec3-a84e-44bc-972a-554c30bb2bb2" />
+</p>
+
+---
+
+### Arayüz
+
+<p align="center">
+<img width="1535" height="876" alt="image" src="https://github.com/user-attachments/assets/e5a52840-8292-4313-a38a-871cb57c1bf4" />
+</p>
+
+---
+
+### Admin Panel Giriş Ekranı
+
+<p align="center">
+<img width="1582" height="898" alt="image" src="https://github.com/user-attachments/assets/12635317-b314-4769-8c84-1fb90b17e5b5" />
+</p>
+
+---
+
+### Film Yönetim Ekranı
+
+<p align="center">
+<img width="1577" height="892" alt="image" src="https://github.com/user-attachments/assets/c02c6636-f419-4b1e-a45a-ed9ede7a00cd" />
+</p>
+
+---
+
+### Kategori Yönetim Ekranı
+
+<p align="center">
+<img width="1582" height="887" alt="image" src="https://github.com/user-attachments/assets/cd040c83-3733-485c-b2e2-b4c9b38f111d" />
+</p>
+
+---
+
+### Yorum Yönetim Ekranı
+
+<p align="center">
+<img width="1568" height="892" alt="image" src="https://github.com/user-attachments/assets/0177e06e-2b0f-44c1-994a-171b87f2a920" />
+</p>
+
+
+---
+
+### Sistem Raporu Ekranı
+
+<p align="center">
+<img width="1580" height="890" alt="image" src="https://github.com/user-attachments/assets/b7f68157-73fc-4e5d-814f-dcaa551f102d" />
+</p>
+
+
